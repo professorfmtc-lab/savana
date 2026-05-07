@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questionário - Savana</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to bottom, #1b5e20, #2e7d32);
+        color: #fff;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .container{
+        max-width: 1000px;
+        margin: auto;
+        background-color: #fdd835;
+        color: #222;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+
+    h1{
+        text-align: center;
+        color: #1b5e20;
+        margin-bottom: 40px;
+    }
+
+    .media-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 40px;
+    }
+
+    .media-container {
+        display: none;
+        width: 100%;
+        max-width: 700px;
+        background-color: #fff;
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+
+    .media-container.active {
+        display: block;
+    }
+
+    .media-container img, .media-container video {
+        max-width: 100%;
+        border-radius: 8px;
+    }
+
+    .nav-buttons {
+        margin-top: 15px;
+    }
+
+    .question{
+        background-color: #fffde7;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-left: 8px solid #2e7d32;
+        border-radius: 12px;
+    }
+
+    .question h3{
+        margin-top: 0;
+        color: #1b5e20;
+    }
+
+    label{
+        display: block;
+        margin: 8px 0;
+        padding: 8px;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+    label:hover{
+        background-color: #c8e6c9;
+        cursor: pointer;
+    }
+
+    button {
+        padding: 10px 25px;
+        font-size: 16px;
+        background-color: #1b5e20;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover{
+        background-color: #2e7d32;
+    }
+
+    .btn-corrigir {
+        display: block;
+        margin: 40px auto;
+        padding: 15px 40px;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    #resultado{
+        text-align: center;
+        font-size: 26px;
+        font-weight: bold;
+        margin-top: 30px;
+        color: #1b5e20;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Questionário sobre a Savana</h1>
+
+    <div class="media-section">
+        <div id="container-video" class="media-container active">
+            <h3 style="color:#1b5e20">Exploração Visual (Vídeo)</h3>
+            <video controls width="100%">
+                <source src="Savana.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div id="container-imagem" class="media-container">
+            <h3 style="color:#1b5e20">Resumo de Características (Imagem)</h3>
+            <img src="savana.png" alt="Resumo da Savana">
+        </div>
+
+        <div class="nav-buttons">
+            <button type="button" onclick="mostrarVideo()">Vídeo</button>
+            <button type="button" onclick="mostrarImagem()">Imagem</button>
+        </div>
+    </div>
+
+    <form id="quiz">
+        <div class="question">
+            <h3>1. Qual é o principal fator que regula a vida na savana?</h3>
+            <label><input type="radio" name="q1"> A) O vento</label>
+            <label><input type="radio" name="q1" data-correct="true"> B) A precipitação</label>
+            <label><input type="radio" name="q1"> C) A altitude</label>
+            <label><input type="radio" name="q1"> D) A neve</label>
+        </div>
+
+        <div class="question">
+            <h3>2. Qual a classificação climática da savana?</h3>
+            <label><input type="radio" name="q2"> A) Cfb</label>
+            <label><input type="radio" name="q2"> B) Af</label>
+            <label><input type="radio" name="q2"> C) ET</label>
+            <label><input type="radio" name="q2" data-correct="true"> D) Aw</label>
+        </div>
+
+        <div class="question">
+            <h3>3. Como se caracteriza a temperatura na savana?</h3>
+            <label><input type="radio" name="q3" data-correct="true"> A) Elevada durante todo o ano</label>
+            <label><input type="radio" name="q3"> B) Muito fria</label>
+            <label><input type="radio" name="q3"> C) Variável entre neve e calor</label>
+            <label><input type="radio" name="q3"> D) Apenas elevada no inverno</label>
+        </div>
+
+        <div class="question">
+            <h3>4. O que impede a formação de uma floresta densa na savana?</h3>
+            <label><input type="radio" name="q4"> A) O excesso de neve</label>
+            <label><input type="radio" name="q4" data-correct="true"> B) A alternância entre abundância e seca</label>
+            <label><input type="radio" name="q4"> C) Os vulcões</label>
+            <label><input type="radio" name="q4"> D) A ausência de animais</label>
+        </div>
+
+        <div class="question">
+            <h3>5. O nascimento das crias dos grandes mamíferos ocorre geralmente:</h3>
+            <label><input type="radio" name="q5"> A) Durante as secas extremas</label>
+            <label><input type="radio" name="q5"> B) No inverno rigoroso</label>
+            <label><input type="radio" name="q5" data-correct="true"> C) Com a chegada das chuvas</label>
+            <label><input type="radio" name="q5"> D) Durante os incêndios</label>
+        </div>
+
+        <div class="question">
+            <h3>6. O termo xerofilia refere-se:</h3>
+            <label><input type="radio" name="q6"> A) À adaptação ao frio</label>
+            <label><input type="radio" name="q6"> B) À adaptação às montanhas</label>
+            <label><input type="radio" name="q6"> C) À adaptação aos rios</label>
+            <label><input type="radio" name="q6" data-correct="true"> D) À adaptação a ambientes secos</label>
+        </div>
+
+        <div class="question">
+            <h3>7. A Savana Alta apresenta predominância de:</h3>
+            <label><input type="radio" name="q7"> A) Musgos e líquenes</label>
+            <label><input type="radio" name="q7" data-correct="true"> B) Árvores e arbustos</label>
+            <label><input type="radio" name="q7"> C) Apenas areia</label>
+            <label><input type="radio" name="q7"> D) Glaciares</label>
+        </div>
+
+        <div class="question">
+            <h3>8. Qual fator favorece a Savana Alta?</h3>
+            <label><input type="radio" name="q8"> A) Escassez total de água</label>
+            <label><input type="radio" name="q8"> B) Ventos polares</label>
+            <label><input type="radio" name="q8" data-correct="true"> C) Elevada precipitação</label>
+            <label><input type="radio" name="q8"> D) Temperaturas negativas</label>
+        </div>
+
+        <div class="question">
+            <h3>9. A Savana Baixa é dominada principalmente por:</h3>
+            <label><input type="radio" name="q9"> A) Ervas altas e arbustos</label>
+            <label><input type="radio" name="q9"> B) Árvores gigantes</label>
+            <label><input type="radio" name="q9"> C) Florestas densas</label>
+            <label><input type="radio" name="q9" data-correct="true"> D) Arbustos e herbáceas</label>
+        </div>
+
+        <div class="question">
+            <h3>10. O que provoca a transição da Savana Alta para a Savana Baixa?</h3>
+            <label><input type="radio" name="q10" data-correct="true"> A) Redução da precipitação</label>
+            <label><input type="radio" name="q10"> B) Formação de neve</label>
+            <label><input type="radio" name="q10"> C) Excesso de gelo</label>
+            <label><input type="radio" name="q10"> D) Aumento dos oceanos</label>
+        </div>
+
+        <div class="question">
+            <h3>11. Qual animal ajuda a manter a savana aberta derrubando árvores?</h3>
+            <label><input type="radio" name="q11"> A) Zebra</label>
+            <label><input type="radio" name="q11" data-correct="true"> B) Elefante</label>
+            <label><input type="radio" name="q11"> C) Hiena</label>
+            <label><input type="radio" name="q11"> D) Leopardo</label>
+        </div>
+
+        <div class="question">
+            <h3>12. Qual destes é um predador de topo da savana?</h3>
+            <label><input type="radio" name="q12"> A) Girafa</label>
+            <label><input type="radio" name="q12"> B) Zebra</label>
+            <label><input type="radio" name="q12"> C) Avestruz</label>
+            <label><input type="radio" name="q12" data-correct="true"> D) Leão</label>
+        </div>
+
+        <div class="question">
+            <h3>13. Os escaravelhos sagrados desempenham qual função?</h3>
+            <label><input type="radio" name="q13" data-correct="true"> A) Fertilização do solo</label>
+            <label><input type="radio" name="q13"> B) Produção de gelo</label>
+            <label><input type="radio" name="q13"> C) Construção de rios</label>
+            <label><input type="radio" name="q13"> D) Formação de montanhas</label>
+        </div>
+
+        <div class="question">
+            <h3>14. Qual destes animais é referido como herbívoro?</h3>
+            <label><input type="radio" name="q14"> A) Leopardo</label>
+            <label><input type="radio" name="q14"> B) Hiena</label>
+            <label><input type="radio" name="q14" data-correct="true"> C) Zebra</label>
+            <label><input type="radio" name="q14"> D) Varano</label>
+        </div>
+
+        <div class="question">
+            <h3>15. A relação predador-presa contribui para:</h3>
+            <label><input type="radio" name="q15"> A) A destruição total da savana</label>
+            <label><input type="radio" name="q15"> B) O desaparecimento das plantas</label>
+            <label><input type="radio" name="q15"> C) O congelamento do solo</label>
+            <label><input type="radio" name="q15" data-correct="true"> D) O equilíbrio ecológico</label>
+        </div>
+
+        <div class="question">
+            <h3>16. A savana possui uma das maiores concentrações de:</h3>
+            <label><input type="radio" name="q16" data-correct="true"> A) Grandes mamíferos</label>
+            <label><input type="radio" name="q16"> B) Pinguins</label>
+            <label><input type="radio" name="q16"> C) Ursos polares</label>
+            <label><input type="radio" name="q16"> D) Baleias</label>
+        </div>
+
+        <div class="question">
+            <h3>17. O que determina a altura e densidade da vegetação?</h3>
+            <label><input type="radio" name="q17"> A) A quantidade de neve</label>
+            <label><input type="radio" name="q17" data-correct="true"> B) A competição por recursos no subsolo</label>
+            <label><input type="radio" name="q17"> C) Os vulcões</label>
+            <label><input type="radio" name="q17"> D) Os glaciares</label>
+        </div>
+
+        <div class="question">
+            <h3>18. Qual destas aves é mencionada no texto?</h3>
+            <label><input type="radio" name="q18"> A) Águia</label>
+            <label><input type="radio" name="q18"> B) Flamingo</label>
+            <label><input type="radio" name="q18" data-correct="true"> C) Avestruz</label>
+            <label><input type="radio" name="q18"> D) Coruja</label>
+        </div>
+
+        <div class="question">
+            <h3>19. Os grandes carnívoros ajudam a evitar:</h3>
+            <label><input type="radio" name="q19"> A) O crescimento das árvores</label>
+            <label><input type="radio" name="q19"> B) A formação de rios</label>
+            <label><input type="radio" name="q19"> C) A desertificação oceânica</label>
+            <label><input type="radio" name="q19" data-correct="true"> D) O sobrepasto</label>
+        </div>
+
+        <div class="question">
+            <h3>20. A savana pode ser considerada:</h3>
+            <label><input type="radio" name="q20" data-correct="true"> A) Um sistema ecológico equilibrado</label>
+            <label><input type="radio" name="q20"> B) Um ambiente sem biodiversidade</label>
+            <label><input type="radio" name="q20"> C) Um ecossistema polar</label>
+            <label><input type="radio" name="q20"> D) Uma floresta gelada</label>
+        </div>
+
+        <button type="button" class="btn-corrigir" onclick="corrigir()">Corrigir Questionário</button>
+    </form>
+
+    <div id="resultado"></div>
+</div>
+
+<script>
+function mostrarVideo() {
+    document.getElementById('container-video').classList.add('active');
+    document.getElementById('container-imagem').classList.remove('active');
+}
+
+function mostrarImagem() {
+    document.getElementById('container-video').classList.remove('active');
+    document.getElementById('container-imagem').classList.add('active');
+}
+
+function corrigir(){
+    let total = 20;
+    let score = 0;
+    const respostas = document.querySelectorAll('input[data-correct="true"]');
+    respostas.forEach(r => { if(r.checked) score++; });
+    document.getElementById("resultado").innerHTML = "Obtiveste " + score + " de " + total + " respostas corretas!";
+}
+</script>
+
+</body>
+</html>
